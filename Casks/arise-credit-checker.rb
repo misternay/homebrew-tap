@@ -7,13 +7,19 @@ cask "arise-credit-checker" do
   desc "Native macOS menu bar app to track remaining credit on Arise (LiteLLM) API keys"
   homepage "https://github.com/misternay/arise-credit-checker"
 
-  # Unsigned app: Homebrew will pass --no-quarantine so Gatekeeper doesn't block it.
   livecheck do
     url :url
     strategy :github_latest
   end
 
   app "Arise Credit.app"
+
+  caveats <<~EOS
+    This app is unsigned (no Apple Developer ID). After install, clear the
+    quarantine flag or macOS will report it as "damaged and can't be opened":
+
+        xattr -dr com.apple.quarantine "/Applications/Arise Credit.app"
+  EOS
 
   zap trash: [
     "~/Library/Application Support/Arise Credit",
