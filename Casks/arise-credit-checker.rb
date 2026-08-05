@@ -1,10 +1,10 @@
 cask "arise-credit-checker" do
-  version "1.1.0"
-  sha256 "38ba87cf0c3a29c9bd4139eab049e6eb2fa54ebb142729e9aba2b4ad3c5ab205"
+  version "1.1.1"
+  sha256 "e009c4ccacb4a5133b2c7112303ebfbd6fb269068bd7a10064f1e38738b7e299"
 
   url "https://github.com/misternay/arise-credit-checker/releases/download/v#{version}/Arise.Credit-#{version}.zip"
   name "Arise Credit Checker"
-  desc "Native macOS menu bar app to track remaining credit on Arise (LiteLLM) API keys"
+  desc "Menu bar app to track remaining credit on Arise (LiteLLM) API keys"
   homepage "https://github.com/misternay/arise-credit-checker"
 
   livecheck do
@@ -12,7 +12,11 @@ cask "arise-credit-checker" do
     strategy :github_latest
   end
 
+  depends_on macos: :monterey
+
   app "Arise Credit.app"
+
+  zap trash: "~/Library/Application Support/Arise Credit"
 
   caveats <<~EOS
     This app is unsigned (no Apple Developer ID). After install, clear the
@@ -20,8 +24,4 @@ cask "arise-credit-checker" do
 
         xattr -dr com.apple.quarantine "/Applications/Arise Credit.app"
   EOS
-
-  zap trash: [
-    "~/Library/Application Support/Arise Credit",
-  ]
 end
