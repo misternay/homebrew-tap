@@ -1,6 +1,6 @@
 cask "arise-credit-checker" do
-  version "1.2.0"
-  sha256 "5f5019ab2ef3ecf6c39406ab62eec24a6c3e46c1df68cd06bef5fb4d0fd0f541"
+  version "1.2.1"
+  sha256 "f777dac32d15e1e105853da33cd2cc062c35c88f43b121ef459786a2694af8b3"
 
   url "https://github.com/misternay/arise-credit-checker/releases/download/v#{version}/Arise.Credit-#{version}.zip"
   name "Arise Credit Checker"
